@@ -16,9 +16,6 @@ It covers the wallets of EVM networks (Ethereum, Polygon, BNB Smart Chain and th
 look at names, countries, or wallets of other networks such as Tron and Bitcoin, nor at wallets that only did business
 with a listed one.
 
-[laravel-payouts](https://github.com/ismailnakkar/laravel-payouts) asks it before every USDT payout, and
-[laravel-deposits](https://github.com/ismailnakkar/laravel-deposits) about every sender of USDT.
-
 ## Install
 
 PHP 8.4 and Laravel 13.39 or newer, with the scheduler running.
@@ -45,6 +42,25 @@ The last line reads the list at once. Without it, the scheduler does so within t
   a wrong checksum is not noticed: check that where the wallet is entered.
 - `Sanctions::isUsable()` tells whether there is a list that is not too old, `Sanctions::readAt()` when it was read.
 - For a query over many wallets, the table is the model `Sanctions\SanctionedAddress`. Its addresses are in lower case.
+
+## With laravel-payouts and laravel-deposits
+
+Neither package needs this one, as not every company is bound by US law. Both have an optional check that you link to it,
+in a service provider's `boot()`. laravel-payouts then asks it before it sends USDT to a wallet, and laravel-deposits before
+it credits USDT from one:
+
+```php
+use Payouts\Payouts;
+use Payouts\SanctionsVerdict;
+
+Payouts::sanctionsUsing(static fn (string $wallet): SanctionsVerdict => match (Sanctions::verdictOn($wallet)) {
+    Verdict::clear   => SanctionsVerdict::clear,
+    Verdict::listed  => SanctionsVerdict::listed,
+    Verdict::unknown => SanctionsVerdict::unknown,
+});
+```
+
+For laravel-deposits it is `Deposits\Deposits::sanctionsUsing()`, with `Deposits\Enums\SanctionsVerdict`.
 
 ## The update
 
