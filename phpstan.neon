@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 10
+    paths:
+        - config
+        - database
+        - src
+        - tests
+
+    # Each worker writes Testbench's bootstrap/cache/services.php: two at once now and then fail.
+    parallel:
+        maximumNumberOfProcesses: 1
+
+    # Read casts() itself, not its `: array` return type, or every cast is dropped.
+    parseModelCastsMethod: true
+
+    databaseMigrationsPath:
+        - database/migrations

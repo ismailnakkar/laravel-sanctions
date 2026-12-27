@@ -1,0 +1,64 @@
+{
+    "name": "ismailnakkar/laravel-sanctions",
+    "description": "Tells whether a crypto wallet is on the US sanctions list (OFAC), from a copy in your database that updates itself.",
+    "keywords": ["laravel", "sanctions", "ofac", "sdn", "crypto", "usdt", "compliance"],
+    "homepage": "https://github.com/ismailnakkar/laravel-sanctions",
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Ismail Nakkar",
+            "email": "juge.steam@gmail.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/ismailnakkar/laravel-sanctions/issues"
+    },
+    "require": {
+        "php": "^8.4",
+        "ext-xmlreader": "*",
+        "guzzlehttp/guzzle": "^7.8.2 || ^8.0",
+        "laravel/framework": "^13.39"
+    },
+    "require-dev": {
+        "ext-pdo_mysql": "*",
+        "ext-pdo_sqlite": "*",
+        "fakerphp/faker": "^1.24",
+        "larastan/larastan": "^3.12",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^13.3",
+        "symfony/translation": "^6.4.3 || ^7.0.3 || ^8.0",
+        "symfony/translation-contracts": "^2.5.3 || ^3.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sanctions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sanctions\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "lint": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
+        "check": [
+            "vendor/bin/pint --test",
+            "vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
+            "vendor/bin/phpunit"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sanctions\\SanctionsServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
